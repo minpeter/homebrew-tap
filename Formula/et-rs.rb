@@ -5,28 +5,28 @@
 class EtRs < Formula
   desc "Single telemetry-free EternalTerminal binary (Rust port)"
   homepage "https://github.com/minpeter/et.rs"
-  version "0.0.48"
+  version "0.0.49"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-aarch64-apple-darwin.tar.gz"
-      sha256 "d63796f913e4dfc27b7c8cf947303873bf9bcbae35cde5e4c21f76911763d696"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.49/et-0.0.49-aarch64-apple-darwin.tar.gz"
+      sha256 "17b3f27e5080ac7dde4ce274faf9ab1976b9d579b127ff4d4269fa4e0cb362fa"
     end
     on_intel do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-x86_64-apple-darwin.tar.gz"
-      sha256 "c811b7be72240edcb8e1ffa93f7ae4faad492c98a609255b92f59d0ffdc3260b"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.49/et-0.0.49-x86_64-apple-darwin.tar.gz"
+      sha256 "c7b246614624f89ecc05fa137a72674e8ce5d91263626f0a659b09bcb8c0604a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e8cbd9a00f456ef12b16038a650a642e12d26ca45f5d94b07c854faa741365b3"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.49/et-0.0.49-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "4455c4159b5b68c116869c4a77d92b7b37252447ed6849a337bb3b808daf1ba4"
     end
     on_intel do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a2683412e5b554b37ea11d8c8c3d40ff3b3f359597eca0515f63fca5cfe427d2"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.0.49/et-0.0.49-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "67595c06f18fd214030abddb714bc10e84f8cdc3a8ecd3db4045e465dd9cecea"
     end
   end
 

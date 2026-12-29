@@ -5,42 +5,47 @@
 class EtRs < Formula
   desc "Single telemetry-free EternalTerminal binary (Rust port)"
   homepage "https://github.com/minpeter/et.rs"
-  version "0.1.0"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "5f69e698ab1a6397a7d0754a877082b0ef87bddf729013f90bcdcdcdd4e85a7e"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "49e3786246dc9cc089d3f9b48389fa7e90d21af479804338320771347767886c"
     end
     on_intel do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c6285597528bf8242ab6f1ab7517b0f7a3aa2ecb34a0d33449549c9b14f0221c"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "ef43ac3237f001d1bbb53ddb246e2c5a202869aa671fa1931c13d449540bbbe4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "7f9b19f23b928134148e0a063e5c022d68143ed7ef2ada2831b2fd38219dbcb1"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3c5cce405b31d340534386cc8ed2dabf41cca5778dcd05b8e3e2eef5eb30376c"
     end
     on_intel do
-      url "https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "5e7f1d0522d5595792867ab6b389029294279db46800ce2a9935fed2ea2ad4d6"
+      url "https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "5981ed23a1481873878b39f9e1cb683c5eeaeacbcb934f6bef73345d9434aee9"
     end
   end
 
-  # Both install `et`, `etserver`, `etterminal`, `htm` and `htmd`.
+  # Both install `et`, `et1`, `etctl`, `etserver`, `etterminal`, `htm` and `htmd`.
   conflicts_with "et", because: "et.rs is a drop-in replacement for EternalTerminal"
 
   def install
-    bin.install "et"
-    %w[etserver etterminal htm htmd].each do |role|
+    bin.install "et", "et1"
+    %w[etctl etserver etterminal htm htmd].each do |role|
       bin.install_symlink "et" => role
     end
+    bash_completion.install "completions/et-completion.bash" => "et"
+    bash_completion.install_symlink "et" => "et1"
+    bash_completion.install_symlink "et" => "etctl"
+    zsh_completion.install "completions/et-completion.zsh" => "_et"
   end
 
   test do
     assert_match "et version #{version}", shell_output("#{bin}/et --version")
+    assert_match "etctl version #{version}", shell_output("#{bin}/etctl --version")
   end
 end
